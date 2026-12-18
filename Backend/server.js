@@ -4,6 +4,8 @@ const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
 const roomRoutes = require("./routes/roomRoutes");
+const customerRoutes = require("./routes/customerRoutes");
+const bookingRoutes = require("./routes/bookingRoutes");
 
 const app = express();
 
@@ -15,6 +17,8 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/rooms", roomRoutes);
+app.use("/api/customers", customerRoutes);
+app.use("/api/bookings", bookingRoutes);
 
 // Handle unknown routes
 app.use((req, res) => {
